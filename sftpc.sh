@@ -52,7 +52,7 @@ fi
 
 # --- Host key, temp dir, cleanup ---
 # Persistent host key.
-state=${XDG_STATE_HOME:-$HOME/.local/state}/temporary-sftp
+state=${XDG_STATE_HOME:-$HOME/.local/state}/sftpc
 mkdir -p "$state"; chmod 700 "$state"
 key=$state/host_ed25519_key
 [[ -f $key ]] || ssh-keygen -q -t ed25519 -N '' -f "$key"

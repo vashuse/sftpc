@@ -1,0 +1,20 @@
+[package]
+name = "rsftpc"
+version = "0.1.0"
+edition = "2021"
+description = "Temporary, namespace-isolated SFTP server using host OpenSSH"
+license = "MIT"
+
+[dependencies]
+base64 = "0.22"
+ed25519-dalek = { version = "2", default-features = false }
+libc = "0.2"
+sha-crypt = "0.6"
+sha2 = { version = "0.10", default-features = false }
+
+# Never unwind in a forked child: it would run the supervisor's cleanup.
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
